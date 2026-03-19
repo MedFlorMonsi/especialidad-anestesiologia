@@ -1,0 +1,1505 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Especialidad en Anestesiología · UABC · Escuela de Ciencias de la Salud</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Source+Sans+3:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  /* ─── DESIGN TOKENS ─────────────────────────────────────────────── */
+  :root {
+    --uabc-green:   #2E6E3E;
+    --uabc-green-d: #1d4a29;
+    --uabc-green-l: #3d8f52;
+    --uabc-gold:    #C8960C;
+    --uabc-gold-l:  #f0b92a;
+    --ink:          #1a1a1a;
+    --ink-soft:     #444;
+    --mist:         #f5f4ef;
+    --white:        #ffffff;
+    --rule:         #d9d4c4;
+    --tab-h:        3.5rem;
+    --radius:       4px;
+    --shadow:       0 4px 24px rgba(0,0,0,.10);
+    --shadow-lg:    0 10px 40px rgba(0,0,0,.14);
+  }
+
+  /* ─── RESET & BASE ──────────────────────────────────────────────── */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Source Sans 3', sans-serif;
+    background: var(--mist);
+    color: var(--ink);
+    line-height: 1.65;
+    font-size: 16px;
+  }
+  h1,h2,h3,h4,h5 { font-family: 'Playfair Display', serif; line-height: 1.25; }
+  a { color: var(--uabc-green); text-decoration: none; }
+  a:hover { color: var(--uabc-gold); }
+
+  /* ─── DRAFT BANNER ──────────────────────────────────────────────── */
+  .draft-banner {
+    background: #7b2d00;
+    color: #fff;
+    text-align: center;
+    padding: .55rem 1rem;
+    font-size: .82rem;
+    font-weight: 600;
+    letter-spacing: .06em;
+    position: sticky;
+    top: 0;
+    z-index: 200;
+  }
+  .draft-banner span { opacity: .8; font-weight: 400; }
+
+  /* ─── TOP NAV / IDENTITY ────────────────────────────────────────── */
+  .topbar {
+    background: var(--uabc-green-d);
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+    padding: .8rem 2.5rem;
+    position: sticky;
+    top: 2.25rem;
+    z-index: 100;
+    border-bottom: 3px solid var(--uabc-gold);
+    box-shadow: var(--shadow);
+  }
+  .topbar-logo {
+    width: 52px;
+    height: 52px;
+    background: var(--white);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-family: 'Playfair Display', serif;
+    font-weight: 900;
+    color: var(--uabc-green);
+    font-size: 1rem;
+    border: 2px solid var(--uabc-gold);
+  }
+  .topbar-titles { flex: 1; }
+  .topbar-titles .institution {
+    font-size: .72rem;
+    color: rgba(255,255,255,.65);
+    letter-spacing: .12em;
+    text-transform: uppercase;
+  }
+  .topbar-titles .program-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    color: var(--white);
+    font-weight: 700;
+  }
+  .topbar-badge {
+    background: var(--uabc-gold);
+    color: var(--uabc-green-d);
+    font-size: .7rem;
+    font-weight: 700;
+    letter-spacing: .08em;
+    padding: .25rem .6rem;
+    border-radius: 2px;
+    text-transform: uppercase;
+  }
+
+  /* ─── HERO ──────────────────────────────────────────────────────── */
+  .hero {
+    background:
+      linear-gradient(135deg, rgba(30,74,41,.97) 0%, rgba(46,110,62,.88) 55%, rgba(200,150,12,.25) 100%),
+      repeating-linear-gradient(
+        45deg,
+        transparent,
+        transparent 18px,
+        rgba(255,255,255,.03) 18px,
+        rgba(255,255,255,.03) 19px
+      );
+    color: var(--white);
+    padding: 5rem 2.5rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    right: -80px;
+    top: -80px;
+    width: 400px;
+    height: 400px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(200,150,12,.18) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-inner { max-width: 860px; }
+  .hero-eyebrow {
+    font-size: .75rem;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: var(--uabc-gold-l);
+    margin-bottom: 1rem;
+  }
+  .hero h1 {
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-weight: 900;
+    line-height: 1.1;
+    margin-bottom: 1.2rem;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--uabc-gold-l);
+  }
+  .hero-sub {
+    font-size: 1.05rem;
+    color: rgba(255,255,255,.82);
+    max-width: 620px;
+    margin-bottom: 2rem;
+    font-weight: 300;
+  }
+  .hero-stats {
+    display: flex;
+    gap: 2.5rem;
+    flex-wrap: wrap;
+  }
+  .hero-stat { text-align: left; }
+  .hero-stat .val {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--uabc-gold-l);
+    display: block;
+    line-height: 1;
+  }
+  .hero-stat .lbl {
+    font-size: .72rem;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,.6);
+  }
+
+  /* ─── TAB NAVIGATION ────────────────────────────────────────────── */
+  .tab-nav-wrapper {
+    background: var(--white);
+    border-bottom: 2px solid var(--rule);
+    position: sticky;
+    top: calc(2.25rem + 3.5rem + 3px);
+    z-index: 90;
+    box-shadow: 0 2px 8px rgba(0,0,0,.06);
+  }
+  .tab-nav {
+    display: flex;
+    max-width: 1060px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .tab-nav::-webkit-scrollbar { display: none; }
+  .tab-btn {
+    flex-shrink: 0;
+    background: none;
+    border: none;
+    border-bottom: 3px solid transparent;
+    padding: 0 1.5rem;
+    height: var(--tab-h);
+    font-family: 'Source Sans 3', sans-serif;
+    font-size: .88rem;
+    font-weight: 600;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    cursor: pointer;
+    transition: color .2s, border-color .2s;
+    white-space: nowrap;
+  }
+  .tab-btn:hover { color: var(--uabc-green); }
+  .tab-btn.active {
+    color: var(--uabc-green);
+    border-bottom-color: var(--uabc-gold);
+  }
+
+  /* ─── CONTENT WRAPPER ───────────────────────────────────────────── */
+  .content-wrap {
+    max-width: 1060px;
+    margin: 0 auto;
+    padding: 2.5rem 1.5rem 5rem;
+  }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  /* ─── SECTION HEADINGS ──────────────────────────────────────────── */
+  .section-head {
+    margin-bottom: 2rem;
+    padding-bottom: 1rem;
+    border-bottom: 2px solid var(--rule);
+  }
+  .section-head h2 {
+    font-size: 1.9rem;
+    color: var(--uabc-green-d);
+  }
+  .section-head p {
+    color: var(--ink-soft);
+    margin-top: .4rem;
+    max-width: 680px;
+    font-size: .95rem;
+  }
+
+  /* ─── CARDS / INFO GRID ─────────────────────────────────────────── */
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.2rem;
+    margin-bottom: 2.5rem;
+  }
+  .card {
+    background: var(--white);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    box-shadow: var(--shadow);
+  }
+  .card-icon {
+    width: 38px;
+    height: 38px;
+    background: var(--uabc-green);
+    color: var(--white);
+    border-radius: var(--radius);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    margin-bottom: 1rem;
+  }
+  .card h3 {
+    font-size: 1rem;
+    color: var(--uabc-green-d);
+    margin-bottom: .4rem;
+  }
+  .card p { font-size: .9rem; color: var(--ink-soft); }
+
+  /* ─── PROFILE COLUMNS ───────────────────────────────────────────── */
+  .profile-cols {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin-bottom: 2.5rem;
+  }
+  @media (max-width: 660px) { .profile-cols { grid-template-columns: 1fr; } }
+  .profile-box {
+    background: var(--white);
+    border: 1px solid var(--rule);
+    border-top: 4px solid var(--uabc-green);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    box-shadow: var(--shadow);
+  }
+  .profile-box.egreso { border-top-color: var(--uabc-gold); }
+  .profile-box h3 {
+    font-size: 1.05rem;
+    color: var(--uabc-green-d);
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+  }
+  .profile-box.egreso h3 { color: #7a5800; }
+  .profile-box ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: .5rem;
+  }
+  .profile-box ul li {
+    font-size: .9rem;
+    padding-left: 1.2rem;
+    position: relative;
+    color: var(--ink-soft);
+  }
+  .profile-box ul li::before {
+    content: '▸';
+    position: absolute;
+    left: 0;
+    color: var(--uabc-green);
+    font-size: .75rem;
+    top: .1rem;
+  }
+  .profile-box.egreso ul li::before { color: var(--uabc-gold); }
+
+  /* ─── SEMESTER PLAN ─────────────────────────────────────────────── */
+  .sem-section { margin-bottom: 2.5rem; }
+  .sem-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1rem;
+  }
+  .sem-badge {
+    background: var(--uabc-green);
+    color: var(--white);
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: .9rem;
+    padding: .3rem .9rem;
+    border-radius: 20px;
+    white-space: nowrap;
+  }
+  .sem-header h3 {
+    font-size: 1.1rem;
+    color: var(--uabc-green-d);
+    font-family: 'Source Sans 3', sans-serif;
+    font-weight: 600;
+  }
+  .sem-credits {
+    margin-left: auto;
+    font-size: .8rem;
+    color: var(--ink-soft);
+    white-space: nowrap;
+  }
+
+  /* ─── ACCORDION ─────────────────────────────────────────────────── */
+  .accordion { display: flex; flex-direction: column; gap: .5rem; }
+  .acc-item {
+    background: var(--white);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: 0 1px 4px rgba(0,0,0,.06);
+    transition: box-shadow .2s;
+  }
+  .acc-item:hover { box-shadow: var(--shadow); }
+  .acc-trigger {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    width: 100%;
+    background: none;
+    border: none;
+    padding: 1rem 1.2rem;
+    cursor: pointer;
+    text-align: left;
+    transition: background .15s;
+  }
+  .acc-trigger:hover { background: #f0ede3; }
+  .acc-trigger.open { background: #eaf2ec; }
+  .acc-pill {
+    font-size: .7rem;
+    font-weight: 700;
+    letter-spacing: .07em;
+    padding: .2rem .6rem;
+    border-radius: 12px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .pill-teorica  { background: #d4edda; color: #145a2a; }
+  .pill-practica { background: #cce5ff; color: #0c3a6e; }
+  .pill-seminar  { background: #fff3cd; color: #7a5800; }
+  .acc-title {
+    font-family: 'Source Sans 3', sans-serif;
+    font-weight: 600;
+    font-size: .97rem;
+    color: var(--ink);
+    flex: 1;
+  }
+  .acc-credits {
+    font-size: .8rem;
+    color: var(--ink-soft);
+    white-space: nowrap;
+  }
+  .acc-chevron {
+    width: 20px;
+    height: 20px;
+    color: var(--uabc-green);
+    transition: transform .25s;
+    flex-shrink: 0;
+  }
+  .acc-trigger.open .acc-chevron { transform: rotate(180deg); }
+
+  .acc-body {
+    display: none;
+    padding: 0 1.5rem 1.5rem;
+    border-top: 1px solid var(--rule);
+  }
+  .acc-body.open { display: block; }
+
+  /* draft notice inside accordion */
+  .draft-note {
+    background: #fff8e1;
+    border-left: 3px solid var(--uabc-gold);
+    border-radius: 2px;
+    padding: .5rem .9rem;
+    font-size: .78rem;
+    color: #6b4c00;
+    margin-bottom: 1.2rem;
+    margin-top: 1rem;
+  }
+
+  /* field grid inside accordion */
+  .field-grid {
+    display: grid;
+    gap: 1.2rem;
+    margin-top: .5rem;
+  }
+  .field { }
+  .field-label {
+    font-size: .7rem;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    font-weight: 700;
+    color: var(--uabc-green);
+    margin-bottom: .3rem;
+  }
+  .field-body {
+    font-size: .9rem;
+    color: var(--ink-soft);
+    line-height: 1.6;
+  }
+  .field-body ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: .35rem;
+    margin-top: .4rem;
+  }
+  .field-body ul li {
+    padding-left: 1.2rem;
+    position: relative;
+  }
+  .field-body ul li::before {
+    content: '·';
+    position: absolute;
+    left: .3rem;
+    color: var(--uabc-green);
+    font-weight: 700;
+  }
+  .field-body ol {
+    padding-left: 1.4rem;
+    display: flex;
+    flex-direction: column;
+    gap: .3rem;
+    margin-top: .4rem;
+    font-size: .9rem;
+  }
+
+  /* two-col field layout */
+  .field-2col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.2rem;
+  }
+  @media (max-width: 600px) { .field-2col { grid-template-columns: 1fr; } }
+
+  /* eval table */
+  .eval-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: .88rem;
+    margin-top: .5rem;
+  }
+  .eval-table th {
+    background: var(--uabc-green);
+    color: var(--white);
+    padding: .4rem .8rem;
+    text-align: left;
+    font-weight: 600;
+    font-size: .8rem;
+    letter-spacing: .04em;
+  }
+  .eval-table td {
+    padding: .4rem .8rem;
+    border-bottom: 1px solid var(--rule);
+    color: var(--ink-soft);
+  }
+  .eval-table tr:last-child td { font-weight: 700; color: var(--ink); }
+  .eval-table tr:nth-child(even) td { background: #f8f6f0; }
+
+  /* biblio */
+  .biblio-item {
+    font-size: .88rem;
+    color: var(--ink-soft);
+    padding: .5rem 0;
+    border-bottom: 1px dashed var(--rule);
+    line-height: 1.5;
+  }
+  .biblio-item:last-child { border-bottom: none; }
+  .biblio-item em { color: var(--uabc-green-d); font-style: normal; font-weight: 600; }
+
+  /* ─── DOCENTE TABLE ─────────────────────────────────────────────── */
+  .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: .88rem;
+    background: var(--white);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+  }
+  .data-table thead th {
+    background: var(--uabc-green-d);
+    color: var(--white);
+    padding: .7rem 1rem;
+    text-align: left;
+    font-weight: 600;
+    font-size: .8rem;
+    letter-spacing: .05em;
+    text-transform: uppercase;
+  }
+  .data-table tbody td {
+    padding: .65rem 1rem;
+    border-bottom: 1px solid var(--rule);
+    color: var(--ink-soft);
+    vertical-align: top;
+  }
+  .data-table tbody tr:hover td { background: #f4f2ea; }
+  .data-table tbody tr:last-child td { border-bottom: none; }
+
+  /* ─── INFRA GRID ────────────────────────────────────────────────── */
+  .infra-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 1rem;
+    margin-bottom: 2rem;
+  }
+  .infra-card {
+    background: var(--white);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+    padding: 1.2rem;
+    box-shadow: var(--shadow);
+  }
+  .infra-card .num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--uabc-green);
+    line-height: 1;
+  }
+  .infra-card .desc {
+    font-size: .85rem;
+    color: var(--ink-soft);
+    margin-top: .3rem;
+  }
+
+  /* ─── ADMISIONES ─────────────────────────────────────────────────── */
+  .steps {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-bottom: 2rem;
+  }
+  .step {
+    display: flex;
+    gap: 1.2rem;
+    background: var(--white);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+    padding: 1.2rem;
+    box-shadow: var(--shadow);
+    align-items: flex-start;
+  }
+  .step-num {
+    width: 36px;
+    height: 36px;
+    background: var(--uabc-green);
+    color: var(--white);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: 1rem;
+    flex-shrink: 0;
+  }
+  .step-body h4 { font-size: .97rem; color: var(--uabc-green-d); margin-bottom: .3rem; }
+  .step-body p { font-size: .88rem; color: var(--ink-soft); }
+
+  /* ─── GOLD CALLOUT ──────────────────────────────────────────────── */
+  .gold-callout {
+    background: linear-gradient(135deg, #fffbe6, #fff8d6);
+    border: 1px solid var(--uabc-gold);
+    border-left: 5px solid var(--uabc-gold);
+    border-radius: var(--radius);
+    padding: 1.2rem 1.5rem;
+    margin-bottom: 2rem;
+  }
+  .gold-callout h4 {
+    color: #7a5800;
+    font-size: 1rem;
+    margin-bottom: .4rem;
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+  }
+  .gold-callout p { font-size: .9rem; color: #6b4c00; }
+
+  /* ─── FOOTER ─────────────────────────────────────────────────────── */
+  footer {
+    background: var(--uabc-green-d);
+    color: rgba(255,255,255,.6);
+    text-align: center;
+    padding: 2rem;
+    font-size: .82rem;
+    border-top: 3px solid var(--uabc-gold);
+  }
+  footer strong { color: var(--white); }
+
+  /* ─── ANIMATIONS ─────────────────────────────────────────────────── */
+  .tab-panel.active {
+    animation: fadeIn .3s ease;
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+</style>
+</head>
+<body>
+
+<!-- DRAFT BANNER -->
+<div class="draft-banner">
+  ⚠ DOCUMENTO EN BORRADOR — <span>Contenido curricular generado como propuesta para revisión académica. No publicar sin validación de la ECS-UABC.</span>
+</div>
+
+<!-- TOPBAR -->
+<header class="topbar">
+  <div class="topbar-logo">UABC</div>
+  <div class="topbar-titles">
+    <div class="institution">Universidad Autónoma de Baja California · Escuela de Ciencias de la Salud</div>
+    <div class="program-name">Especialidad en Anestesiología</div>
+  </div>
+  <div class="topbar-badge">Campus Ensenada</div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <p class="hero-eyebrow">Programa de Posgrado · Especialidad Médica</p>
+    <h1>Especialidad en<br><em>Anestesiología</em></h1>
+    <p class="hero-sub">Formación de médicos especialistas capaces de proveer atención anestésica integral en los periodos preoperatorio, transoperatorio y postoperatorio, con sustento en la práctica científica y la seguridad del paciente.</p>
+    <div class="hero-stats">
+      <div class="hero-stat"><span class="val">6</span><span class="lbl">Semestres</span></div>
+      <div class="hero-stat"><span class="val">164</span><span class="lbl">Créditos</span></div>
+      <div class="hero-stat"><span class="val">13</span><span class="lbl">Especialistas docentes</span></div>
+      <div class="hero-stat"><span class="val">HGE</span><span class="lbl">Sede clínica</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- TAB NAV -->
+<div class="tab-nav-wrapper">
+  <nav class="tab-nav" role="tablist">
+    <button class="tab-btn active" data-tab="descripcion">Descripción</button>
+    <button class="tab-btn" data-tab="perfiles">Perfiles</button>
+    <button class="tab-btn" data-tab="plan">Plan de Estudios</button>
+    <button class="tab-btn" data-tab="docentes">Planta Docente</button>
+    <button class="tab-btn" data-tab="infraestructura">Infraestructura</button>
+    <button class="tab-btn" data-tab="admisiones">Admisiones</button>
+  </nav>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════════
+     PANEL 1 · DESCRIPCIÓN
+═══════════════════════════════════════════════════════════════════ -->
+<main class="content-wrap">
+
+<section class="tab-panel active" id="tab-descripcion">
+  <div class="section-head">
+    <h2>Descripción del Programa</h2>
+    <p>Análisis de viabilidad presentado ante la UABC el 28 de noviembre de 2022 para otorgar el aval académico a la Especialidad en Anestesiología operada en el Hospital General de Ensenada.</p>
+  </div>
+
+  <div class="card-grid">
+    <div class="card">
+      <div class="card-icon">🏥</div>
+      <h3>Propósito del programa</h3>
+      <p>Formar médicos capaces de planear, organizar, ejecutar y evaluar la atención anestésica en cirugía general, subespecialidades y procedimientos diagnóstico-terapéuticos.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">⚕️</div>
+      <h3>Áreas de formación</h3>
+      <p>Anestesia general, regional, neuroaxial, manejo de vía aérea, analgesia, cuidados perioperatorios, sedación y reanimación cardiopulmonar.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🏛️</div>
+      <h3>Aval institucional</h3>
+      <p>Escuela de Ciencias de la Salud, UABC Campus Ensenada. Sede clínica: Hospital General de Ensenada (Secretaría de Salud, BC).</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">📋</div>
+      <h3>Marco normativo</h3>
+      <p>NOM-001-SSA3-2012 para la organización y funcionamiento de residencias médicas. Ingreso vía ENARM convocado anualmente por CIFRHS/SSA.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">📈</div>
+      <h3>Contexto epidemiológico</h3>
+      <p>El HGE reporta partos asistidos (48.4%) y complicaciones obstétricas entre las 3 primeras causas de morbilidad hospitalaria, justificando plenamente la especialidad.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🌎</div>
+      <h3>Turismo médico</h3>
+      <p>Baja California lidera el turismo médico fronterizo con más de 1.5 millones de visitantes en 2021, incluyendo cirugía estética y reconstructiva con alta demanda anestesiológica.</p>
+    </div>
+  </div>
+
+  <div class="gold-callout">
+    <h4>📌 Contexto nacional de la especialidad</h4>
+    <p>México reporta una tasa de 11.5 anestesiólogos por cada 100,000 habitantes, frente a la recomendación internacional de 230 especialistas por cada 100,000 personas. El ENARM 2021 ofertó 1,792 plazas en Anestesiología, evidenciando la creciente demanda nacional de formación en esta área.</p>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════════
+     PANEL 2 · PERFILES
+═══════════════════════════════════════════════════════════════════ -->
+<section class="tab-panel" id="tab-perfiles">
+  <div class="section-head">
+    <h2>Perfiles de Ingreso y Egreso</h2>
+    <p>Características académicas, clínicas y de valores requeridas al ingreso y esperadas al egreso del programa.</p>
+  </div>
+
+  <div class="draft-note" style="margin-bottom:1.5rem;">
+    ⚠ BORRADOR — Los perfiles fueron inferidos a partir del Programa Operativo y la NOM-001-SSA3-2012. Se recomienda validación con el Comité Académico de la ECS y el HGE.
+  </div>
+
+  <div class="profile-cols">
+    <div class="profile-box">
+      <h3>🎓 Perfil de Ingreso</h3>
+      <ul>
+        <li>Licenciatura en Medicina con título y cédula profesional vigente</li>
+        <li>Resultado aprobatorio en el ENARM en la especialidad de Anestesiología</li>
+        <li>Conocimientos sólidos de anatomía, fisiología, farmacología y bioquímica</li>
+        <li>Capacidad de toma de decisiones bajo presión y trabajo en equipo multidisciplinario</li>
+        <li>Habilidades de comunicación asertiva con pacientes y familiares</li>
+        <li>Compromiso con la ética médica y la seguridad del paciente</li>
+        <li>Disposición para turnos de guardia, trabajo nocturno y guardias de 24 horas</li>
+        <li>Aptitud para el razonamiento clínico rápido en situaciones de emergencia</li>
+      </ul>
+    </div>
+    <div class="profile-box egreso">
+      <h3>🏅 Perfil de Egreso</h3>
+      <ul>
+        <li>Planear, ejecutar y evaluar la atención anestésica integral en el perioperatorio</li>
+        <li>Aplicar técnicas de anestesia general, regional, neuroaxial y sedación</li>
+        <li>Manejar complicaciones anestésicas y vía aérea difícil</li>
+        <li>Proporcionar analgesia aguda y crónica multimodal</li>
+        <li>Participar en unidades de cuidados intensivos y reanimación cardiopulmonar</li>
+        <li>Realizar valoración preanestésica y estratificación de riesgo quirúrgico</li>
+        <li>Generar investigación clínica aplicada en el área de anestesiología</li>
+        <li>Ejercer con apego a la legislación, bioética y derechos del paciente</li>
+        <li>Certificarse ante el Consejo Mexicano de Anestesiología</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="gold-callout">
+    <h4>🏆 Campo laboral del egresado</h4>
+    <p>El especialista podrá laborar en hospitales públicos y privados de cualquier nivel de atención, consulta preanestésica, clínicas de dolor, cirugía estética, urgencias, UCI y docencia. El HGE podrá ofrecer plazas directas dada la demanda existente. Las certificaciones disponibles incluyen: Anestesiología, Anestesiología Pediátrica, Algología, Cuidados Paliativos y Neuroanestesiología (Consejo Nacional de Certificación en Anestesiología, A.C.).</p>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════════
+     PANEL 3 · PLAN DE ESTUDIOS
+═══════════════════════════════════════════════════════════════════ -->
+<section class="tab-panel" id="tab-plan">
+  <div class="section-head">
+    <h2>Plan de Estudios</h2>
+    <p>6 semestres · 164 créditos totales. Las fichas de cada unidad de aprendizaje contienen propósito, competencias, evidencias, evaluación y bibliografía sugerida. <strong>Los contenidos de cada materia son propuestas en borrador.</strong></p>
+  </div>
+
+  <div class="draft-note">
+    ⚠ BORRADOR CURRICULAR — Las descripciones de las unidades de aprendizaje a continuación fueron elaboradas con base en el Mapa Curricular del Programa Operativo de la Especialidad. Se muestran actualmente las materias del <strong>Semestre 1</strong>. Los semestres 2 al 6 se incorporarán progresivamente. Todo el contenido requiere validación por el Comité Académico de la ECS-UABC y el Jefe de Enseñanza del HGE.
+  </div>
+
+  <!-- ╔══════════════════════════════════════════╗ -->
+  <!-- ║  SEMESTRE 1                              ║ -->
+  <!-- ╚══════════════════════════════════════════╝ -->
+  <div class="sem-section">
+    <div class="sem-header">
+      <span class="sem-badge">1.er Semestre</span>
+      <h3>Bases Científicas de la Anestesiología</h3>
+      <span class="sem-credits">30 créditos</span>
+    </div>
+
+    <div class="accordion">
+
+      <!-- ── MATERIA 1: Anatomía Especial ── -->
+      <div class="acc-item">
+        <button class="acc-trigger" onclick="toggleAcc(this)">
+          <span class="acc-pill pill-teorica">Teórica</span>
+          <span class="acc-title">Anatomía Especial</span>
+          <span class="acc-credits">3 HC · 10 CR</span>
+          <svg class="acc-chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+        </button>
+        <div class="acc-body">
+          <div class="draft-note">⚠ BORRADOR — Contenido propuesto. Requiere validación por el cuerpo docente del HGE y la ECS-UABC.</div>
+
+          <div class="field-grid">
+            <div class="field">
+              <div class="field-label">Propósito de la Unidad de Aprendizaje</div>
+              <div class="field-body">Proveer al médico residente los conocimientos anatómicos especializados necesarios para la comprensión y ejecución segura de las técnicas anestésicas, con énfasis en las estructuras relevantes para el acceso venoso central, bloqueos neuroaxiales, bloqueos de nervios periféricos, manejo de vía aérea y espacios anatómicos de interés anestesiológico.</div>
+            </div>
+
+            <div class="field">
+              <div class="field-label">Competencia General de la Unidad de Aprendizaje</div>
+              <div class="field-body">El residente identificará, describir y correlacionará las estructuras anatómicas de relevancia clínico-anestésica —columna vertebral, mediastino, cuello, vía aérea, plexos nerviosos y vasculatura mayor— para aplicar con seguridad y precisión las técnicas de bloqueo, acceso vascular e intubación, demostrando razonamiento anatómico-clínico integrado.</div>
+            </div>
+
+            <div class="field">
+              <div class="field-label">Objetivos de Aprendizaje (resultados esperados)</div>
+              <div class="field-body">
+                <ul>
+                  <li>Describir la anatomía del raquis y el espacio epidural/subaracnoideo para bloqueos neuroaxiales</li>
+                  <li>Identificar los reparos anatómicos para abordajes de nervio periférico guiados por ultrasonido</li>
+                  <li>Explicar la anatomía de la vía aérea superior e inferior relevante para intubación y manejo de vía difícil</li>
+                  <li>Describir los accesos venosos centrales (yugular interna, subclavia, femoral) con sus referencias anatómicas</li>
+                  <li>Correlacionar la anatomía del plexo braquial, lumbar y sacro con los bloqueos periféricos de uso anestésico</li>
+                  <li>Integrar el conocimiento anatómico en la valoración preanestésica del paciente</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="field">
+              <div class="field-label">Desarrollo por Unidades Temáticas</div>
+              <div class="field-body">
+                <ol>
+                  <li><strong>Unidad 1.</strong> Anatomía de columna vertebral y espacios meníngeos (raquianestesia y peridural)</li>
+                  <li><strong>Unidad 2.</strong> Anatomía de la vía aérea: nasofaringe, laringe, tráquea, bronquios</li>
+                  <li><strong>Unidad 3.</strong> Anatomía del cuello: accesos vasculares, nervios y estructuras de riesgo</li>
+                  <li><strong>Unidad 4.</strong> Plexo braquial: origen, ramas y abordajes anestésicos (interescalénico, supraclavicular, axilar)</li>
+                  <li><strong>Unidad 5.</strong> Plexo lumbar y sacro: anatomía y bloqueos periféricos del miembro inferior</li>
+                  <li><strong>Unidad 6.</strong> Anatomía toraco-abdominal relevante para anestesia regional (bloqueo TAP, paravertebral, intercostal)</li>
+                </ol>
+              </div>
+            </div>
+
+            <div class="field-2col">
+              <div class="field">
+                <div class="field-label">Evidencia de Aprendizaje</div>
+                <div class="field-body">
+                  <ul>
+                    <li>Examen escrito parcial y final de anatomía aplicada</li>
+                    <li>Taller práctico con modelo anatómico o simulador de ultrasonido</li>
+                    <li>Reporte de caso clínico con correlación anatómica</li>
+                    <li>Presentación oral de un bloqueo periférico asignado</li>
+                  </ul>
+                </div>
+              </div>
+              <div class="field">
+                <div class="field-label">Método de Trabajo</div>
+                <div class="field-body">
+                  <ul>
+                    <li>Sesiones teóricas con soporte audiovisual (3 h/semana)</li>
+                    <li>Talleres con modelos anatómicos y simulador de ultrasonido</li>
+                    <li>Revisión de atlas y bibliografía dirigida</li>
+                    <li>Aprendizaje basado en casos clínicos reales del HGE</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <div class="field">
+              <div class="field-label">Criterios de Evaluación</div>
+              <div class="field-body">
+                <table class="eval-table">
+                  <thead><tr><th>Criterio</th><th>Porcentaje</th></tr></thead>
+                  <tbody>
+                    <tr><td>Examen escrito (parcial + final)</td><td>50 %</td></tr>
+                    <tr><td>Taller práctico con rúbrica</td><td>20 %</td></tr>
+                    <tr><td>Reporte de caso clínico</td><td>20 %</td></tr>
+                    <tr><td>Participación y presentación oral</td><td>10 %</td></tr>
+                    <tr><td><strong>Total</strong></td><td><strong>100 %</strong></td></tr>
+                  </tbody>
+                </table>
+                <p style="margin-top:.5rem;font-size:.8rem;">Calificación mínima aprobatoria: 80 (en escala 0–100), conforme a la ruta crítica del programa.</p>
+              </div>
+            </div>
+
+            <div class="field">
+              <div class="field-label">Bibliografía sugerida</div>
+              <div class="field-body">
+                <div class="biblio-item"><em>Libros de texto:</em></div>
+                <div class="biblio-item">Moore, K.L., Dalley, A.F., Agur, A.M.R. (2018). <em>Anatomía con orientación clínica</em> (8.ª ed.). Wolters Kluwer. ISBN: 978-84-17033-08-3</div>
+                <div class="biblio-item">Netter, F.H. (2023). <em>Atlas de Anatomía Humana</em> (7.ª ed.). Elsevier. ISBN: 978-0-323-79333-7</div>
+                <div class="biblio-item"><em>Libros de consulta:</em></div>
+                <div class="biblio-item">Hadzic, A. (2017). <em>Hadzic's Peripheral Nerve Blocks and Anatomy for Ultrasound-Guided Regional Anesthesia</em> (3.ª ed.). McGraw-Hill. ISBN: 978-0071795302</div>
+                <div class="biblio-item">Cousins, M.J., Carr, D.B., Horlocker, T.T., Bridenbaugh, P.O. (Eds.) (2009). <em>Cousins and Bridenbaugh's Neural Blockade in Clinical Anesthesia and Pain Medicine</em> (4.ª ed.). Lippincott Williams & Wilkins. ISBN: 978-0781773881</div>
+              </div>
+            </div>
+
+            <div class="field">
+              <div class="field-label">Perfil del Profesor Requerido</div>
+              <div class="field-body">Médico Especialista en Anestesiología o Anatomía Clínica, con experiencia mínima de 3 años en práctica clínica anestésica y manejo de bloqueos guiados por ultrasonido. Deseable certificación vigente ante el Consejo Mexicano de Anestesiología o equivalente. Conocimiento en técnicas de anestesia regional y capacidad para integrar conocimiento anatómico con práctica clínica.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- end Anatomía Especial -->
+
+      <!-- ── MATERIA 2: Fisiología ── -->
+      <div class="acc-item">
+        <button class="acc-trigger" onclick="toggleAcc(this)">
+          <span class="acc-pill pill-teorica">Teórica</span>
+          <span class="acc-title">Fisiología</span>
+          <span class="acc-credits">2 HC · 4 CR</span>
+          <svg class="acc-chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+        </button>
+        <div class="acc-body">
+          <div class="draft-note">⚠ BORRADOR — Contenido propuesto. Requiere validación por el cuerpo docente del HGE y la ECS-UABC.</div>
+
+          <div class="field-grid">
+            <div class="field">
+              <div class="field-label">Propósito de la Unidad de Aprendizaje</div>
+              <div class="field-body">Profundizar en los mecanismos fisiológicos de los sistemas orgánicos con mayor relevancia en el contexto perioperatorio, proporcionando al residente la base científica para comprender los efectos de los agentes anestésicos, los cambios inducidos por la cirugía y las estrategias de monitoreo y soporte durante el acto anestésico.</div>
+            </div>
+
+            <div class="field">
+              <div class="field-label">Competencia General de la Unidad de Aprendizaje</div>
+              <div class="field-body">El residente analizará los mecanismos fisiológicos cardiorrespiratorio, neurológico, renal y hepático para interpretar las repercusiones fisiopatológicas del acto anestésico-quirúrgico, tomando decisiones clínicas fundamentadas en la evidencia para preservar la homeostasis del paciente.</div>
+            </div>
+
+            <div class="field">
+              <div class="field-label">Objetivos de Aprendizaje</div>
+              <div class="field-body">
+                <ul>
+                  <li>Explicar la fisiología cardiorrespiratoria y sus implicaciones para la ventilación mecánica y el soporte hemodinámico intraoperatorio</li>
+                  <li>Analizar los mecanismos de transmisión y modulación del dolor y su relación con los agentes anestésicos</li>
+                  <li>Describir la fisiología del sistema nervioso central y los mecanismos de pérdida y recuperación de la conciencia</li>
+                  <li>Interpretar los cambios fisiopatológicos del paciente geriátrico, pediátrico y obstétrico con relevancia anestésica</li>
+                  <li>Relacionar la fisiología renal y hepática con el metabolismo y eliminación de fármacos anestésicos</li>
+                  <li>Aplicar conceptos de equilibrio ácido-base y electrolítico en el manejo perioperatorio</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="field">
+              <div class="field-label">Desarrollo por Unidades Temáticas</div>
+              <div class="field-body">
+                <ol>
+                  <li><strong>Unidad 1.</strong> Fisiología cardiovascular perioperatoria: gasto cardíaco, precarga, postcarga y contractilidad</li>
+                  <li><strong>Unidad 2.</strong> Fisiología respiratoria: mecánica ventilatoria, intercambio gaseoso y control de la respiración</li>
+                  <li><strong>Unidad 3.</strong> Fisiología del dolor: nocicepción, transmisión, modulación y percepción</li>
+                  <li><strong>Unidad 4.</strong> Fisiología del SNC y mecanismos de acción anestésica</li>
+                  <li><strong>Unidad 5.</strong> Fisiología renal, hepática y metabolismo de fármacos</li>
+                  <li><strong>Unidad 6.</strong> Fisiopatología perioperatoria en poblaciones especiales (pediatría, geriatría, obstetricia)</li>
+                </ol>
+              </div>
+            </div>
+
+            <div class="field-2col">
+              <div class="field">
+                <div class="field-label">Evidencia de Aprendizaje</div>
+                <div class="field-body">
+                  <ul>
+                    <li>Exámenes escritos parciales y final</li>
+                    <li>Análisis de casos clínicos con base fisiopatológica</li>
+                    <li>Mapa conceptual integrador por sistema</li>
+                    <li>Presentación de artículo científico de revisión</li>
+                  </ul>
+                </div>
+              </div>
+              <div class="field">
+                <div class="field-label">Método de Trabajo</div>
+                <div class="field-body">
+                  <ul>
+                    <li>Clases teóricas (2 h/semana)</li>
+                    <li>Aprendizaje basado en problemas (ABP)</li>
+                    <li>Revisión y discusión de artículos científicos</li>
+                    <li>Integración con práctica clínica diaria del HGE</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <div class="field">
+              <div class="field-label">Criterios de Evaluación</div>
+              <div class="field-body">
+                <table class="eval-table">
+                  <thead><tr><th>Criterio</th><th>Porcentaje</th></tr></thead>
+                  <tbody>
+                    <tr><td>Exámenes escritos</td><td>50 %</td></tr>
+                    <tr><td>Análisis de casos clínicos</td><td>25 %</td></tr>
+                    <tr><td>Presentación de artículo</td><td>15 %</td></tr>
+                    <tr><td>Participación en clase</td><td>10 %</td></tr>
+                    <tr><td><strong>Total</strong></td><td><strong>100 %</strong></td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="field">
+              <div class="field-label">Bibliografía sugerida</div>
+              <div class="field-body">
+                <div class="biblio-item">Hall, J.E. (2021). <em>Guyton y Hall: Tratado de Fisiología Médica</em> (14.ª ed.). Elsevier. ISBN: 978-84-9114-541-8</div>
+                <div class="biblio-item">Butterworth, J.F., Mackey, D.C., Wasnick, J.D. (2023). <em>Morgan & Mikhail's Clinical Anesthesiology</em> (7.ª ed.). McGraw-Hill. ISBN: 978-1264264612</div>
+                <div class="biblio-item">Miller, R.D. (Ed.) (2020). <em>Miller's Anesthesia</em> (9.ª ed.). Elsevier. ISBN: 978-0323596329</div>
+              </div>
+            </div>
+
+            <div class="field">
+              <div class="field-label">Perfil del Profesor Requerido</div>
+              <div class="field-body">Médico Especialista en Anestesiología o en Fisiología, con experiencia clínica mínima de 3 años en el área perioperatoria. Capacidad para integrar principios fisiológicos con casos clínicos anestésicos. Deseable perfil docente activo con experiencia en ABP y revisión de literatura científica.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- end Fisiología -->
+
+      <!-- ── MATERIA 3: Actividades Académicas I ── -->
+      <div class="acc-item">
+        <button class="acc-trigger" onclick="toggleAcc(this)">
+          <span class="acc-pill pill-seminar">Seminario</span>
+          <span class="acc-title">Actividades Académicas I — Profesionalismo Médico y Marco Ético-Legal</span>
+          <span class="acc-credits">1 HC · 4 HL · 6 CR</span>
+          <svg class="acc-chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+        </button>
+        <div class="acc-body">
+          <div class="draft-note">⚠ BORRADOR Y PROPUESTA CURRICULAR — Se propone estructurar las Actividades Académicas I–VI como un Seminario Progresivo de Profesionalismo Médico, Bioética y Comunicación Clínica. Esta propuesta da coherencia curricular a los temas listados en el Programa Operativo de la Especialidad. Requiere validación del Comité Académico.</div>
+
+          <div class="gold-callout" style="margin-top:1rem;">
+            <h4>💡 Propuesta curricular: Seminario Progresivo de Profesionalismo Médico</h4>
+            <p>Las seis instancias de "Actividades Académicas" ofrecen la oportunidad de construir un eje transversal de <strong>formación humanística y ético-legal</strong> a lo largo de toda la residencia. Cada semestre aborda una dimensión del profesionalismo médico, acumulando saberes que culminan en el Semestre 6 con integración y trabajo terminal. Los temas provienen directamente del Programa Operativo de la Especialidad (Sec. 1.1).</p>
+          </div>
+
+          <div class="field-grid">
+            <div class="field">
+              <div class="field-label">Propósito de la Unidad de Aprendizaje</div>
+              <div class="field-body">Introducir al médico residente en los fundamentos del profesionalismo médico, la bioética clínica, el marco jurídico de la práctica médica en México y las habilidades de comunicación efectiva con pacientes y equipos de salud, como bases transversales que acompañarán toda la formación especializada.</div>
+            </div>
+
+            <div class="field">
+              <div class="field-label">Competencia General</div>
+              <div class="field-body">El residente aplicará los principios del profesionalismo médico, los fundamentos bioéticos y el marco legal de la práctica médica para actuar con responsabilidad, empatía y apego a derecho en todas las interacciones clínicas, demostrando comunicación asertiva con pacientes, familias y el equipo multidisciplinario.</div>
+            </div>
+
+            <div class="field">
+              <div class="field-label">Objetivos de Aprendizaje</div>
+              <div class="field-body">
+                <ul>
+                  <li>Definir y aplicar los principios éticos (autonomía, beneficencia, no maleficencia, justicia) en la práctica anestésica</li>
+                  <li>Comunicar malas noticias con técnica estructurada (protocolo SPIKES u equivalente)</li>
+                  <li>Elaborar un consentimiento informado válido para procedimientos anestésicos</li>
+                  <li>Identificar los elementos del expediente clínico conforme a la NOM-004-SSA3-2012</li>
+                  <li>Describir el marco jurídico de la queja médica y la Lex Artis en anestesiología</li>
+                  <li>Reconocer y prevenir situaciones de conflicto médico-paciente</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="field">
+              <div class="field-label">Desarrollo Temático — Semestre 1</div>
+              <div class="field-body">
+                <ol>
+                  <li>Comunicación asertiva y prevención del conflicto médico</li>
+                  <li>Cómo comunicar malas noticias (personal de salud)</li>
+                  <li>NOM 004-SSA-2012: El expediente clínico en anestesiología</li>
+                  <li>Acto médico y génesis del conflicto</li>
+                  <li>Consentimiento informado en procedimientos anestésicos</li>
+                  <li>Obligaciones y derechos de los médicos en su ejercicio profesional</li>
+                </ol>
+              </div>
+            </div>
+
+            <div class="field-2col">
+              <div class="field">
+                <div class="field-label">Evidencia de Aprendizaje</div>
+                <div class="field-body">
+                  <ul>
+                    <li>Simulación de comunicación de malas noticias (role-play)</li>
+                    <li>Elaboración de consentimiento informado para procedimiento anestésico real</li>
+                    <li>Ensayo de reflexión ética sobre un caso del servicio</li>
+                    <li>Portafolio de evidencias del semestre</li>
+                  </ul>
+                </div>
+              </div>
+              <div class="field">
+                <div class="field-label">Método de Trabajo</div>
+                <div class="field-body">
+                  <ul>
+                    <li>Seminario semanal (1 h teórica + 4 h de taller/laboratorio)</li>
+                    <li>Análisis de casos con dilema ético</li>
+                    <li>Paneles con invitados (abogados, bioéticos, pacientes)</li>
+                    <li>Reflexión guiada y discusión en grupo</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <div class="field">
+              <div class="field-label">Criterios de Evaluación</div>
+              <div class="field-body">
+                <table class="eval-table">
+                  <thead><tr><th>Criterio</th><th>Porcentaje</th></tr></thead>
+                  <tbody>
+                    <tr><td>Portafolio de evidencias</td><td>35 %</td></tr>
+                    <tr><td>Simulación de comunicación (rúbrica)</td><td>30 %</td></tr>
+                    <tr><td>Consentimiento informado elaborado</td><td>20 %</td></tr>
+                    <tr><td>Participación en seminario</td><td>15 %</td></tr>
+                    <tr><td><strong>Total</strong></td><td><strong>100 %</strong></td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="field">
+              <div class="field-label">Bibliografía sugerida</div>
+              <div class="field-body">
+                <div class="biblio-item">Secretaría de Salud. (2012). <em>NOM-001-SSA3-2012 para la organización y funcionamiento de residencias médicas.</em> DOF 4 enero 2013.</div>
+                <div class="biblio-item">Secretaría de Salud. (2012). <em>NOM-004-SSA3-2012 del expediente clínico.</em> DOF 2013.</div>
+                <div class="biblio-item">Beauchamp, T.L., Childress, J.F. (2019). <em>Principles of Biomedical Ethics</em> (8.ª ed.). Oxford University Press. ISBN: 978-0190640873</div>
+                <div class="biblio-item">CONAMED. (2022). <em>Derechos de los Pacientes y Marco Jurídico de la Queja Médica.</em> Comisión Nacional de Arbitraje Médico, México.</div>
+              </div>
+            </div>
+
+            <div class="field">
+              <div class="field-label">Perfil del Profesor Requerido</div>
+              <div class="field-body">Médico con posgrado en Bioética, Derecho Médico o Comunicación en Salud, o Especialista en Anestesiología con formación en bioética y experiencia en docencia de profesionalismo médico. Capacidad para facilitar análisis de dilemas éticos y simulaciones de comunicación. Deseable vinculación con CONAMED o comités de ética hospitalaria.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- end Actividades Académicas I -->
+
+      <!-- ── MATERIA 4: Práctica Clínica I ── -->
+      <div class="acc-item">
+        <button class="acc-trigger" onclick="toggleAcc(this)">
+          <span class="acc-pill pill-practica">Práctica Clínica</span>
+          <span class="acc-title">Práctica Clínica I</span>
+          <span class="acc-credits">10 HE · 10 CR</span>
+          <svg class="acc-chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+        </button>
+        <div class="acc-body">
+          <div class="draft-note">⚠ BORRADOR — Contenido propuesto. La práctica clínica se rige adicionalmente por el Programa Operativo de la SSA y la supervisión del médico de base responsable en el HGE.</div>
+
+          <div class="field-grid">
+            <div class="field">
+              <div class="field-label">Propósito de la Unidad de Aprendizaje</div>
+              <div class="field-body">Iniciar al médico residente en la práctica clínica supervisada en el servicio de Anestesiología del HGE, desarrollando habilidades básicas de valoración preanestésica, preparación del paciente, manejo de equipos de anestesia, instrumentación del quirófano y participación asistida en procedimientos anestésicos de baja complejidad, bajo la tutoría directa del médico anestesiólogo de base.</div>
+            </div>
+
+            <div class="field">
+              <div class="field-label">Competencia General</div>
+              <div class="field-body">El residente ejecutará, bajo supervisión directa, la valoración preanestésica sistematizada, la preparación y verificación del equipo de anestesia, y participará de forma asistida en procedimientos anestésicos básicos, desarrollando razonamiento clínico, destreza técnica progresiva y actitud de aprendizaje reflexivo en el entorno hospitalario real.</div>
+            </div>
+
+            <div class="field">
+              <div class="field-label">Objetivos de Aprendizaje</div>
+              <div class="field-body">
+                <ul>
+                  <li>Realizar la valoración preanestésica completa: historia clínica, clasificación ASA y estratificación de riesgo</li>
+                  <li>Preparar y verificar la máquina de anestesia y el equipo de monitoreo según protocolos de seguridad</li>
+                  <li>Participar asistidamente en la inducción anestésica con agentes inhalados e intravenosos</li>
+                  <li>Aplicar técnicas de ventilación con mascarilla facial y bolsa-válvula-mascarilla</li>
+                  <li>Monitorear al paciente intraoperatorio: ECG, PANI, SpO₂, EtCO₂, temperatura</li>
+                  <li>Documentar correctamente los registros anestésicos en el expediente clínico</li>
+                  <li>Identificar los criterios de alta de la Unidad de Cuidados Post-Anestésicos (UCPA)</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="field">
+              <div class="field-label">Actividades Clínicas Esperadas (Semestre 1)</div>
+              <div class="field-body">
+                <ul>
+                  <li>Mínimo 2 valoraciones preanestésicas supervisadas por semana</li>
+                  <li>Participación como primer ayudante en al menos 20 anestesias generales básicas</li>
+                  <li>Rotación en UCPA: al menos 10 turnos con supervisión</li>
+                  <li>Verificación de máquina de anestesia: 100 % de los días de quirófano</li>
+                  <li>Elaboración del registro anestésico en todos los procedimientos observados</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="field-2col">
+              <div class="field">
+                <div class="field-label">Evidencia de Aprendizaje</div>
+                <div class="field-body">
+                  <ul>
+                    <li>Libro de casos clínicos (logbook) con registros supervisados</li>
+                    <li>Evaluación directa de habilidades clínicas (Mini-CEX)</li>
+                    <li>Reporte de incidente crítico analizado</li>
+                    <li>Evaluación del tutor clínico (rúbrica semestral)</li>
+                  </ul>
+                </div>
+              </div>
+              <div class="field">
+                <div class="field-label">Método de Trabajo</div>
+                <div class="field-body">
+                  <ul>
+                    <li>Entrenamiento tutelar progresivo en quirófano</li>
+                    <li>Práctica personal supervisada por médico de base</li>
+                    <li>Guardias hospitalarias conforme al PO de la SSA</li>
+                    <li>Debriefing post-guardia con el tutor asignado</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <div class="field">
+              <div class="field-label">Criterios de Evaluación</div>
+              <div class="field-body">
+                <table class="eval-table">
+                  <thead><tr><th>Criterio</th><th>Porcentaje</th></tr></thead>
+                  <tbody>
+                    <tr><td>Evaluación del tutor clínico (rúbrica)</td><td>40 %</td></tr>
+                    <tr><td>Logbook de casos (completitud y calidad)</td><td>30 %</td></tr>
+                    <tr><td>Mini-CEX (evaluación directa observada)</td><td>20 %</td></tr>
+                    <tr><td>Reporte de análisis de caso/incidente</td><td>10 %</td></tr>
+                    <tr><td><strong>Total</strong></td><td><strong>100 %</strong></td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="field">
+              <div class="field-label">Bibliografía sugerida</div>
+              <div class="field-body">
+                <div class="biblio-item">Butterworth, J.F., Mackey, D.C., Wasnick, J.D. (2023). <em>Morgan & Mikhail's Clinical Anesthesiology</em> (7.ª ed.). McGraw-Hill. ISBN: 978-1264264612</div>
+                <div class="biblio-item">Barash, P.G., Cullen, B.F., Stoelting, R.K. et al. (2017). <em>Clinical Anesthesia</em> (8.ª ed.). Wolters Kluwer. ISBN: 978-1496310491</div>
+                <div class="biblio-item">Sociedades Mexicanas de Anestesiología. <em>Guías Clínicas y Protocolos de Seguridad Anestésica.</em> Disponibles en www.smapaunam.mx</div>
+              </div>
+            </div>
+
+            <div class="field">
+              <div class="field-label">Perfil del Tutor Clínico Requerido</div>
+              <div class="field-body">Médico Especialista en Anestesiología adscrito al HGE, con certificación vigente ante el Consejo Mexicano de Anestesiología, mínimo 3 años de experiencia clínica en el servicio y disposición para la tutoría directa y evaluación formativa continua del residente. Participación obligatoria en el programa de formación docente de la SSA y la ECS-UABC.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- end Práctica Clínica I -->
+
+    </div><!-- end accordion -->
+
+    <div style="background:#eaf2ec;border:1px solid #b8d8c0;border-radius:4px;padding:1rem 1.2rem;margin-top:1.2rem;font-size:.88rem;color:#1d4a29;">
+      <strong>📌 Próximamente:</strong> Fichas detalladas de los Semestres 2 al 6 (Biofísica e Instrumentación, Bioquímica Avanzada, Actividades Académicas II–VI, Farmacología Aplicada, Anestesia I–IV, Prácticas Clínicas II–VI).
+    </div>
+  </div><!-- end sem-section S1 -->
+
+</section><!-- end tab-plan -->
+
+<!-- ═══════════════════════════════════════════════════════════════════
+     PANEL 4 · DOCENTES
+═══════════════════════════════════════════════════════════════════ -->
+<section class="tab-panel" id="tab-docentes">
+  <div class="section-head">
+    <h2>Planta Docente</h2>
+    <p>Personal académico del Hospital General de Ensenada y la Escuela de Ciencias de la Salud que participa en la operatividad del programa.</p>
+  </div>
+
+  <div class="card-grid" style="margin-bottom:2rem;">
+    <div class="card">
+      <div class="card-icon">👩‍⚕️</div>
+      <h3>13 anestesiólogos</h3>
+      <p>Especialistas del HGE con certificación vigente ante el Consejo Mexicano de Anestesiología y participación en programas de formación de especialistas.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🎓</div>
+      <h3>13 PTC en la ECS</h3>
+      <p>46% con doctorado, 31% maestría, 23% especialidad médica. El 38.5% pertenece al Sistema Nacional de Investigadores (SNI).</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🏆</div>
+      <h3>Certificación PRODEP</h3>
+      <p>El 46.2% de los PTC cuenta con perfil deseable PRODEP, reconocimiento otorgado por la SEP a la calidad docente e investigadora.</p>
+    </div>
+  </div>
+
+  <h3 style="font-size:1.15rem;color:var(--uabc-green-d);margin-bottom:1rem;font-family:'Source Sans 3',sans-serif;font-weight:600;">Cuerpo docente del servicio de Anestesiología — HGE</h3>
+  <div style="overflow-x:auto;margin-bottom:2.5rem;">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Nombre</th>
+          <th>Cargo</th>
+          <th>Institución de formación</th>
+          <th>Año de grado</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Dra. Solangel Báez Inzunza</td><td>Anestesióloga</td><td>UNAM</td><td>2012</td></tr>
+        <tr><td>Dr. Luis Raúl Huerta García</td><td>Anestesiólogo</td><td>UNAM</td><td>2011</td></tr>
+        <tr><td>Dra. Martha Beltrán Zazueta</td><td>Anestesióloga</td><td>UABC</td><td>1996</td></tr>
+        <tr><td>Dr. Johann Sasha Sebastián Galván de la Fuente</td><td>Anestesiólogo</td><td>UAC</td><td>2013</td></tr>
+        <tr><td>Dr. Oscar Bastidas Gárate</td><td>Anestesiólogo</td><td>SSA</td><td>1997</td></tr>
+        <tr><td>Dr. Francisco Manuel Loeza Meza</td><td>Anestesiólogo</td><td>NAVAL</td><td>1994</td></tr>
+        <tr><td>Dr. José Alberto Rosas Avendaño</td><td>Anestesiólogo</td><td>CEUX</td><td>1993</td></tr>
+        <tr><td>Dr. Alfredo López Espinoza</td><td>Anestesiólogo</td><td>UNAM</td><td>2013</td></tr>
+        <tr><td>Dr. Juan Carlos Esqueda Pimentel</td><td>Anestesiólogo</td><td>UAS</td><td>2016</td></tr>
+        <tr><td>Dra. Imelda González Martínez</td><td>Anestesióloga</td><td>UABC</td><td>2008</td></tr>
+        <tr><td>Dra. Marlen Carolina Morales Palomares</td><td>Anestesióloga</td><td>Universidad Juárez del Estado de Durango</td><td>2017</td></tr>
+        <tr><td>Dr. Víctor Hugo Valencia Reyes</td><td>Anestesiólogo</td><td>UNAM</td><td>2004</td></tr>
+        <tr><td>Dr. Antonio Rigoberto Villegas Ceja</td><td>Anestesiólogo</td><td>UNAM</td><td>2008</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="gold-callout">
+    <h4>🔬 Líneas de Generación y Aplicación del Conocimiento (LGAC)</h4>
+    <p>Se propone el establecimiento de una LGAC compartida entre el HGE y la ECS en el área de <strong>Seguridad Anestésica y Cuidados Perioperatorios</strong>, sostenida por la productividad de docentes y alumnos de ambas instituciones, alineada con el Cuerpo Académico en consolidación de la ECS (4 PTC).</p>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════════
+     PANEL 5 · INFRAESTRUCTURA
+═══════════════════════════════════════════════════════════════════ -->
+<section class="tab-panel" id="tab-infraestructura">
+  <div class="section-head">
+    <h2>Infraestructura y Sede Clínica</h2>
+    <p>Recursos físicos, académicos y tecnológicos disponibles en la ECS-UABC y el Hospital General de Ensenada para la operación del programa.</p>
+  </div>
+
+  <h3 style="font-size:1.1rem;color:var(--uabc-green-d);margin-bottom:1rem;font-family:'Source Sans 3',sans-serif;font-weight:600;">🏫 Escuela de Ciencias de la Salud (ECS)</h3>
+  <div class="infra-grid" style="margin-bottom:2rem;">
+    <div class="infra-card"><div class="num">17</div><div class="desc">Aulas de docencia con proyector, pintarrón y WiFi (cap. 40 alumnos c/u)</div></div>
+    <div class="infra-card"><div class="num">6</div><div class="desc">Laboratorios (3 docencia + 3 investigación-docencia, cap. 20 personas c/u)</div></div>
+    <div class="infra-card"><div class="num">1</div><div class="desc">Hospital Virtual con áreas de hospitalización, quirófano, exploración y CEYE</div></div>
+    <div class="infra-card"><div class="num">6</div><div class="desc">Salas de laboratorio de cómputo (24 usuarios simultáneos c/u) en el DIB</div></div>
+    <div class="infra-card"><div class="num">2</div><div class="desc">Consultorios médicos universitarios (Sauzal y Valle Dorado)</div></div>
+    <div class="infra-card"><div class="num">CIMARRED</div><div class="desc">Red inalámbrica universitaria disponible en todo el campus para cualquier dispositivo</div></div>
+  </div>
+
+  <h3 style="font-size:1.1rem;color:var(--uabc-green-d);margin-bottom:1rem;font-family:'Source Sans 3',sans-serif;font-weight:600;">🏥 Hospital General de Ensenada (HGE) — Sede Clínica</h3>
+  <div class="infra-grid" style="margin-bottom:2rem;">
+    <div class="infra-card"><div class="num">4</div><div class="desc">Quirófanos equipados para práctica clínica de residentes</div></div>
+    <div class="infra-card"><div class="num">93</div><div class="desc">Camas censables + 60 no censables</div></div>
+    <div class="infra-card"><div class="num">15</div><div class="desc">Consultorios externos</div></div>
+    <div class="infra-card"><div class="num">3</div><div class="desc">Aulas para clases teóricas (cap. 80 alumnos) + 1 auditorio (40 personas)</div></div>
+    <div class="infra-card"><div class="num">UCI</div><div class="desc">Unidad de Cuidados Intensivos adulto y pediátrico / terapia intermedia</div></div>
+    <div class="infra-card"><div class="num">8</div><div class="desc">Camas de descanso para residentes (4 hombres / 4 mujeres) + comedor propio</div></div>
+  </div>
+
+  <div class="card-grid">
+    <div class="card">
+      <div class="card-icon">🔬</div>
+      <h3>Imagenología</h3>
+      <p>Ultrasonografía, tomografía computada y radiología convencional disponibles para práctica clínica y docencia.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🩸</div>
+      <h3>Banco de Sangre</h3>
+      <p>Disponible para manejo de hemorragia perioperatoria, fundamental en la formación anestesiológica integral.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">📚</div>
+      <h3>Acervo bibliográfico</h3>
+      <p>Biblioteca universitaria con acceso al sistema CONRICyT-CONACyT, bases de datos especializadas y bibliohemeroteca del HGE.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🤱</div>
+      <h3>Unidad tocoquirúrgica</h3>
+      <p>Servicio de gineco-obstetricia con alta demanda (partos asistidos = 48.4% de morbilidad hospitalaria), clave para la formación en anestesia obstétrica.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════════
+     PANEL 6 · ADMISIONES
+═══════════════════════════════════════════════════════════════════ -->
+<section class="tab-panel" id="tab-admisiones">
+  <div class="section-head">
+    <h2>Proceso de Admisión</h2>
+    <p>La ruta crítica para ingresar a la Especialidad en Anestesiología y permanecer en el programa hasta la titulación.</p>
+  </div>
+
+  <div class="draft-note">⚠ BORRADOR — El proceso de admisión se basa en la NOM-001-SSA3-2012 y las convocatorias anuales de CIFRHS/SSA. Verificar con la Coordinación de Investigación y Posgrado de la ECS los requisitos actualizados de la UABC para el aval académico.
+  </div>
+
+  <h3 style="font-size:1.1rem;color:var(--uabc-green-d);margin:1.5rem 0 1rem;font-family:'Source Sans 3',sans-serif;font-weight:600;">Ruta de ingreso</h3>
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-body">
+        <h4>Requisitos previos al ENARM</h4>
+        <p>Contar con título y cédula profesional de Médico Cirujano. Revisar cada año los requisitos publicados por la Secretaría de Salud, SEP y CIFRHS en <a href="http://www.cifrhs.salud.gob.mx/" target="_blank">www.cifrhs.salud.gob.mx</a>.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-body">
+        <h4>Presentar y aprobar el ENARM</h4>
+        <p>El Examen Nacional de Aspirantes a Residencias Médicas se convoca anualmente. En 2021, 49,479 médicos presentaron el examen y solo el 36.3% fueron seleccionados. Para Anestesiología se ofertaron 1,792 plazas (1,738 mexicanos + 54 extranjeros) en el ciclo 2021.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-body">
+        <h4>Asignación de plaza en el HGE</h4>
+        <p>El aspirante debe ser asignado a la plaza de Anestesiología con sede en el Hospital General de Ensenada. La asignación la realiza la Secretaría de Salud.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">4</div>
+      <div class="step-body">
+        <h4>Inscripción ante la UABC / ECS</h4>
+        <p>Una vez asignada la plaza, el residente se inscribe ante la Coordinación de Investigación y Posgrado de la ECS-UABC para quedar bajo el aval académico institucional. Se requiere pago de colegiatura correspondiente a la cuota UABC.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">5</div>
+      <div class="step-body">
+        <h4>Requisitos de permanencia</h4>
+        <p>Promedio mínimo de 80/100 en todas las asignaturas, cumplimiento del 100% de créditos, participación en rotaciones hospitalarias y actividades académicas, aprobación de evaluaciones de la SSA y de la ECS-UABC.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">6</div>
+      <div class="step-body">
+        <h4>Trabajo terminal y titulación</h4>
+        <p>Elaboración de trabajo terminal en modalidad escrita y oral, aprobado por el Comité de Ética en Investigación y presentado en evento académico. Entrega de documentación requerida tanto por la Secretaría de Salud como por la UABC (Coordinación General de Servicios Estudiantiles y Gestión Escolar).</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="gold-callout">
+    <h4>📌 Información sobre el ENARM</h4>
+    <p>La convocatoria, fechas, sedes y resultados del Examen Nacional de Residencias Médicas se publican anualmente por la Comisión Interinstitucional para la Formación de Recursos Humanos para la Salud (CIFRHS). Consulta siempre la información oficial actualizada en <a href="http://www.cifrhs.salud.gob.mx/" target="_blank">www.cifrhs.salud.gob.mx</a>.</p>
+  </div>
+</section>
+
+</main><!-- end content-wrap -->
+
+<!-- FOOTER -->
+<footer>
+  <strong>Universidad Autónoma de Baja California</strong> · Escuela de Ciencias de la Salud · Campus Ensenada<br>
+  <span style="display:block;margin-top:.4rem;">Especialidad en Anestesiología — Análisis de Viabilidad · Noviembre 2022</span>
+  <span style="display:block;margin-top:.6rem;font-size:.75rem;color:rgba(255,255,255,.4);">⚠ Este documento es un BORRADOR para uso interno. No publicar sin validación del Comité Académico de la ECS-UABC.</span>
+</footer>
+
+<script>
+  /* ── Tab switching ── */
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+    });
+  });
+
+  /* ── Accordion ── */
+  function toggleAcc(trigger) {
+    const item = trigger.closest('.acc-item');
+    const body = item.querySelector('.acc-body');
+    const isOpen = trigger.classList.contains('open');
+
+    // Close all in same accordion
+    const siblings = trigger.closest('.accordion').querySelectorAll('.acc-trigger');
+    siblings.forEach(s => {
+      s.classList.remove('open');
+      s.closest('.acc-item').querySelector('.acc-body').classList.remove('open');
+    });
+
+    if (!isOpen) {
+      trigger.classList.add('open');
+      body.classList.add('open');
+      // Smooth scroll into view
+      setTimeout(() => {
+        item.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }, 80);
+    }
+  }
+</script>
+</body>
+</html>
